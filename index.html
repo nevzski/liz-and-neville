@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liz & Neville ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #f1a0c1;
+    --soft: #ffdfed;
+    --bg: #10080e;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+button { font-family: inherit; }
+
+#stars, #hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+#stars { z-index: 0; }
+#hearts { z-index: 20; overflow: hidden; }
+
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: .2;
+    pointer-events: none;
+}
+
+.glow.one {
+    background: #d64c87;
+    top: -150px;
+    left: -130px;
+}
+
+.glow.two {
+    background: #813e9c;
+    bottom: -150px;
+    right: -130px;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .1; transform: scale(.7); }
+    to { opacity: .9; transform: scale(1.3); }
+}
+
+/* OPENING */
+
+#opening {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: radial-gradient(circle, #351528, #10080e 75%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    transition: 1s;
+}
+
+#opening.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.small-label {
+    color: var(--pink);
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+}
+
+.envelope {
+    position: relative;
+    width: 190px;
+    height: 130px;
+    background: #a34a72;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 15px 60px #e77ba344;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-left: 95px solid transparent;
+    border-right: 95px solid transparent;
+    border-top: 75px solid #d27a9e;
+    transform-origin: top;
+    transition: .8s;
+    z-index: 3;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "♡";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 38px;
+    z-index: 4;
+}
+
+.paper {
+    position: absolute;
+    width: 150px;
+    height: 90px;
+    background: #ffe5ef;
+    left: 20px;
+    bottom: 10px;
+    border-radius: 4px;
+    color: #9d4168;
+    display: grid;
+    place-items: center;
+    font-family: 'Playfair Display', serif;
+    transition: 1s;
+}
+
+.envelope.open .paper {
+    transform: translateY(-85px);
+}
+
+.open-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-top: 45px;
+}
+
+.open-sub {
+    color: #b99baa;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.open-btn {
+    margin-top: 30px;
+    padding: 14px 26px;
+    background: #ffffff08;
+    border: 1px solid #e89abc77;
+    color: var(--pink);
+    border-radius: 30px;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+/* MAIN */
+
+#main {
+    display: none;
+    position: relative;
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    width: min(720px, 100%);
+    margin: auto;
+    padding: 30px 22px 80px;
+    text-align: center;
+}
+
+.hero-label {
+    color: var(--pink);
+    letter-spacing: 5px;
+    font-size: 10px;
+    margin-top: 45px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: clamp(65px, 15vw, 110px);
+    margin-top: 20px;
+    background: linear-gradient(120deg, white, #f2a0c2, white);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 15px #f2a0c244);
+}
+
+.hero-sub {
+    color: #c7a7b8;
+    letter-spacing: 4px;
+    font-size: 10px;
+}
+
+.heart {
+    font-size: 32px;
+    color: var(--pink);
+    margin: 30px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.25); }
+}
+
+.intro {
+    max-width: 460px;
+    margin: auto;
+    color: #d2bdc9;
+    line-height: 2;
+    font-size: 14px;
+}
+
+/* ANNIVERSARY */
+
+.date-card {
+    margin: 45px auto;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #ffffff12, #ffffff04);
+    border: 1px solid #e9a1c033;
+    border-radius: 22px;
+    max-width: 430px;
+    box-shadow: 0 10px 50px #d85d8b15;
+}
+
+.date-label {
+    color: var(--pink);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.date {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin: 15px 0;
+}
+
+.date-note {
+    font-size: 12px;
+    color: #c5a9b8;
+}
+
+/* CARDS */
+
+.card {
+    padding: 35px 25px;
+    border-radius: 24px;
+    margin-top: 24px;
+    background: linear-gradient(145deg, #ffffff0d, #ffffff04);
+    border: 1px solid #ffffff17;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 60px #0003;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #ed9cbe66;
+}
+
+.label {
+    color: #e9a0bd;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.card p {
+    color: #d6c2ce;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.divider {
+    width: 65px;
+    height: 1px;
+    background: #d98aaa;
+    margin: 27px auto;
+}
+
+/* DAY ONE */
+
+.day-one {
+    background: linear-gradient(145deg, #702e4b55, #24101d);
+    border-color: #e99cbd44;
+}
+
+.day-one h2 {
+    font-size: 38px;
+}
+
+.big-heart {
+    font-size: 55px;
+    margin: 25px 0;
+    animation: heartbeat 1.5s infinite;
+}
+
+/* REASONS */
+
+.reasons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.reason {
+    padding: 22px 10px;
+    border-radius: 16px;
+    background: #ffffff08;
+    border: 1px solid #ffffff15;
+    color: #e8d1de;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.reason:hover {
+    background: #d8789d22;
+    transform: scale(1.04);
+}
+
+.reason span {
+    display: block;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+/* LETTER */
+
+.letter-btn, .final-btn {
+    margin-top: 25px;
+    padding: 15px 27px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.letter-btn {
+    border: 1px solid #ed9dbd;
+    background: #e995b51a;
+    color: #ffd9e8;
+}
+
+.letter-btn:hover {
+    background: #d9789f;
+    box-shadow: 0 0 30px #d9789f66;
+}
+
+#letter {
+    display: none;
+    margin-top: 25px;
+    padding: 23px;
+    border-radius: 15px;
+    background: #ffffff09;
+    border: 1px solid #ffffff16;
+    text-align: left;
+    color: #f4d8e5;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 2;
+    white-space: pre-wrap;
+}
+
+.cursor {
+    animation: blink .7s infinite;
+    color: var(--pink);
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* FINAL */
+
+.final-card {
+    background: linear-gradient(145deg, #71304c55, #27121f);
+    border-color: #e69abb44;
+}
+
+.final-btn {
+    border: none;
+    color: white;
+    background: linear-gradient(120deg, #d77ba1, #93436d);
+    box-shadow: 0 5px 30px #db7ca244;
+}
+
+#finalMessage {
+    display: none;
+    font-family: 'Playfair Display', serif;
+    color: #f6c7dc;
+    font-size: 23px;
+    line-height: 1.8;
+    margin-top: 30px;
+    animation: appear 1s ease;
+}
+
+.footer {
+    margin-top: 60px;
+    color: #957c8b;
+    font-size: 10px;
+    letter-spacing: 3px;
+    line-height: 2.5;
+}
+
+/* FLOATING HEARTS */
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    animation: rise linear forwards;
+    pointer-events: none;
+}
+
+@keyframes rise {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    15% { opacity: .8; }
+    100% { transform: translateY(-110vh) rotate(40deg); opacity: 0; }
+}
+
+@media(max-width:500px) {
+    .card { padding: 30px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="hearts"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<!-- OPENING ENVELOPE -->
+
+<div id="opening">
+
+    <div class="small-label">A SPECIAL DELIVERY ♡</div>
+
+    <div class="envelope" id="envelope" onclick="openWebsite()">
+        <div class="paper">For Liz ♡</div>
+    </div>
+
+    <div class="open-title">Hey Liz, this one's for you.</div>
+    <div class="open-sub">Someone made you a little something...</div>
+
+    <button class="open-btn" onclick="openWebsite()">
+        OPEN YOUR SURPRISE ♡
+    </button>
+
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div id="main">
+
+<main class="container">
+
+    <div class="hero-label">A LITTLE WORLD FOR TWO</div>
+
+    <h1>Liz & Neville.</h1>
+
+    <div class="hero-sub">TWO PEOPLE. ONE NEW STORY.</div>
+
+    <div class="heart">♡</div>
+
+    <p class="intro">
+        So boom... we could've just started dating like normal
+        people and called it a day 😭 but I had to do something
+        a little different.
+        Welcome to our little corner of the internet, pretty girl. ❤️
+    </p>
+
+    <!-- ANNIVERSARY -->
+
+    <section class="date-card">
+
+        <div class="date-label">THE BEGINNING OF US</div>
+
+        <div class="date">03 . 12 . 2026</div>
+
+        <div class="date-note">
+            December 3rd, 2026 · Day One of Us ♡
+        </div>
+
+        <div class="heart">♥</div>
+
+        <div class="date-note">
+            A new chapter. Let's make it a beautiful one.
+        </div>
+
+    </section>
+
+    <!-- DAY ONE -->
+
+    <section class="card day-one">
+
+        <div class="label">01 — OUR LITTLE BEGINNING</div>
+
+        <h2>Day One of Us.</h2>
+
+        <div class="big-heart">♡</div>
+
+        <p>
+            We literally just started this, and honestly,
+            I'm excited about everything we're yet to experience.
+            The random conversations, the laughs, the little
+            moments and all the memories waiting to happen.
+        </p>
+
+        <div class="divider"></div>
+
+        <p>
+            No pressure to have everything figured out.
+            Let's just enjoy getting to know each other,
+            understand each other and build something genuine.
+        </p>
+
+    </section>
+
+    <!-- THINGS I APPRECIATE -->
+
+    <section class="card">
+
+        <div class="label">02 — THE LITTLE THINGS</div>
+
+        <h2>It's the little things, Liz.</h2>
+
+        <div class="reasons">
+
+            <div class="reason">
+                <span>🦋</span>
+                Your energy
+            </div>
+
+            <div class="reason">
+                <span>💗</span>
+                Your presence
+            </div>
+
+            <div class="reason">
+                <span>✨</span>
+                Your personality
+            </div>
+
+            <div class="reason">
+                <span>🌷</span>
+                Just being you
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LETTER -->
+
+    <section class="card">
+
+        <div class="label">03 — FROM ME TO YOU</div>
+
+        <h2>A little letter...</h2>
+
+        <p>
+            I actually have something I wanna tell you.
+            Tap below, pretty girl.
+        </p>
+
+        <button class="letter-btn" onclick="revealLetter()">
+            OPEN MY LETTER 💌
+        </button>
+
+        <div id="letter">
+            <span id="typed"></span><span class="cursor">|</span>
+        </div>
+
+    </section>
+
+    <!-- FINAL SURPRISE -->
+
+    <section class="card final-card">
+
+        <div class="label">04 — ONE LAST THING</div>
+
+        <h2>Before you leave...</h2>
+
+        <p>
+            I have one last thing to say.
+            And I hope you remember it.
+        </p>
+
+        <button class="final-btn" onclick="finalSurprise()">
+            TAP FOR YOUR SURPRISE ♡
+        </button>
+
+        <div id="finalMessage">
+
+            Liz, I'm genuinely glad it's you.
+
+            <br><br>
+
+            I don't know everything the future has planned,
+            but I'm looking forward to discovering it with you.
+
+            <br><br>
+
+            Let's laugh, make memories, support each other
+            and enjoy this little journey.
+
+            <br><br>
+
+            You're my girl nowww 😭❤️
+
+            <br><br>
+
+            Here's to us.
+
+            <br><br>
+
+            <span style="font-size:40px">♡</span>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        MADE WITH LOVE, JUST FOR LIZ.
+        <br>
+        NEVILLE × LIZ
+        <br><br>
+        03.12.2026 ♡
+    </div>
+
+</main>
+</div>
+
+<script>
+
+// STARS
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 90; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    let size = Math.random() * 3 + 1;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 4 + "s";
+
+    stars.appendChild(star);
+}
+
+// OPEN WEBSITE
+
+let opened = false;
+
+function openWebsite() {
+
+    if (opened) return;
+
+    opened = true;
+
+    document.getElementById("envelope").classList.add("open");
+
+    setTimeout(() => {
+
+        document.getElementById("opening").classList.add("hide");
+
+        document.getElementById("main").style.display = "block";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        hearts(20);
+
+    }, 1100);
+}
+
+// FLOATING HEARTS
+
+function hearts(amount = 5) {
+
+    for (let i = 0; i < amount; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "floating";
+
+        heart.innerHTML = ["♡", "♥", "💗", "💕"][
+            Math.floor(Math.random() * 4)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+        heart.style.color = "#f3a6c5";
+        heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+
+        document.getElementById("hearts").appendChild(heart);
+
+        setTimeout(() => heart.remove(), 10000);
+    }
+}
+
+setInterval(() => hearts(2), 2500);
+
+// LOVE LETTER
+
+const letterText = `Hey Liz,
+
+First of all, I hope you're smiling right now 😭❤️
+
+I just wanted to say that I'm genuinely happy we started this.
+
+I know we're still at the beginning, and there's so much we haven't discovered about each other yet.
+
+But that's what makes it exciting.
+
+I wanna know your random thoughts, your favourite things, what makes you laugh, what makes you happy and all the little things that make you YOU.
+
+I don't expect us to be perfect. I just want us to be genuine with each other.
+
+Let's communicate, understand each other, make memories and enjoy every little moment.
+
+I hope this becomes something we can both look back on and smile about.
+
+And just so you know...
+
+I'm really glad it's you.
+
+Your boy,
+Neville. ❤️`;
+
+let typingStarted = false;
+
+function revealLetter() {
+
+    const box = document.getElementById("letter");
+
+    box.style.display = "block";
+
+    if (typingStarted) return;
+
+    typingStarted = true;
+
+    let i = 0;
+
+    function type() {
+
+        if (i < letterText.length) {
+
+            document.getElementById("typed").textContent += letterText.charAt(i);
+
+            i++;
+
+            setTimeout(type, 35);
+
+        } else {
+
+            document.querySelector(".cursor").style.display = "none";
+
+            hearts(15);
+        }
+    }
+
+    type();
+
+    setTimeout(() => {
+        box.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }, 100);
+}
+
+// FINAL SURPRISE
+
+function finalSurprise() {
+
+    const message = document.getElementById("finalMessage");
+
+    message.style.display = "block";
+
+    hearts(40);
+
+    message.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+</script>
+
+</body>
+</html>
